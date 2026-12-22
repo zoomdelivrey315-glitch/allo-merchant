@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff6b00">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>حساب المحل — Allo Aqdili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f5f5f7;color:#1a1a1a;font-family:'Cairo',system-ui,sans-serif;padding-bottom:40px}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px}
+header{background:#ff6b00;color:#fff;padding:18px 14px 20px;border-radius:0 0 22px 22px;margin-bottom:14px}
+header .row{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:1.25rem;font-weight:800}
+.sub{font-size:.78rem;opacity:.9}
+.refresh{background:rgba(255,255,255,.22);border:none;color:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-weight:600;font-size:.82rem;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.tab{border:1px solid #e3e3e8;background:#fff;color:#666;border-radius:11px;padding:9px 2px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
+.tab.on{background:#fff1e6;border-color:#ff6b00;color:#d95500;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.card{background:#fff;border:1px solid #ececf0;border-radius:14px;padding:12px}
+.lbl{font-size:.74rem;color:#777}
+.num{font-size:1.45rem;font-weight:800;line-height:1.3}
+.num small{font-size:.72rem;font-weight:600;color:#777}
+.g{color:#15803d}.r{color:#c62828}.o{color:#c2570c}
+.acc{background:#fff;border:1.5px solid #ff6b00;border-radius:16px;padding:14px;margin-bottom:12px}
+.acc h2{margin:0 0 8px;font-size:.95rem}
+.acc .ln{display:flex;justify-content:space-between;font-size:.86rem;padding:4px 0;color:#444}
+.acc .rem{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #ddd;margin-top:8px;padding-top:10px;font-weight:800}
+.acc .rem b{font-size:1.5rem}
+.note{font-size:.72rem;color:#888;margin-top:6px;line-height:1.6}
+h3{font-size:.9rem;margin:16px 2px 6px}
+.list{background:#fff;border:1px solid #ececf0;border-radius:14px;overflow:hidden}
+.it{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid #f0f0f3}
+.it:last-child{border-bottom:none}
+.it .t{font-size:.84rem;line-height:1.5;word-break:break-word}
+.it .d{font-size:.7rem;color:#888}
+.it .p{text-align:left;white-space:nowrap}
+.it .p b{font-size:.88rem}
+.it .p i{display:block;font-style:normal;font-size:.7rem}
+.cx{text-decoration:line-through;color:#999}
+.empty{padding:22px;text-align:center;color:#999;font-size:.85rem}
+#err{display:none;margin:60px 20px;text-align:center;color:#555;line-height:1.9}
+#err b{display:block;font-size:1.1rem;margin-bottom:6px}
+.foot{text-align:center;font-size:.7rem;color:#aaa;margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="row">
+  <div><h1 id="mName">...</h1><div class="sub" id="mSub">لوحة المحل · Allo Aqdili</div></div>
+  <button class="refresh" id="btnRef" type="button">تحديث ↻</button>
+</div></header>
+
+<div id="err"><b>الرابط غير صالح</b>تأكد من الرابط الذي أرسله لك Allo Aqdili، أو اطلب رابطاً جديداً.</div>
+
+<div class="wrap" id="main" style="display:none">
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-p="today" type="button">اليوم</button>
+    <button class="tab" data-p="week" type="button">آخر 7 أيام</button>
+    <button class="tab" data-p="month" type="button">هذا الشهر</button>
+    <button class="tab" data-p="all" type="button">منذ البداية</button>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="lbl">طلبات منجزة</div><div class="num g" id="nD">0</div></div>
+    <div class="card"><div class="lbl">طلبات ملغاة</div><div class="num r" id="nC">0</div></div>
+    <div class="card"><div class="lbl">مبيعاتك</div><div class="num"><span id="nS">0</span> <small>دج</small></div></div>
+    <div class="card" style="background:#fff7ed"><div class="lbl" id="lblComm">نسبة التطبيق</div><div class="num o"><span id="nK">0</span> <small>دج</small></div></div>
+  </div>
+
+  <div class="acc">
+    <h2>حسابك مع Allo Aqdili</h2>
+    <div class="ln"><span>مجموع النسبة (منذ البداية)</span><b id="aT">0 دج</b></div>
+    <div class="ln"><span>ما دفعته</span><b id="aP">0 دج</b></div>
+    <div class="rem"><span>المتبقي عليك</span><b id="aR">0 دج</b></div>
+    <div class="note" id="aN"></div>
+  </div>
+
+  <h3>آخر الدفعات</h3>
+  <div class="list" id="pays"></div>
+
+  <h3 id="hOrders">الطلبات</h3>
+  <div class="list" id="orders"></div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+(function(){
+  var DB = "https://zoom-02-delivery-2b4da-default-rtdb.firebaseio.com";
+  var KEY = "z02_merchant_token";
+  var token = "";
+  try { token = (new URLSearchParams(location.search).get("t") || "").trim(); } catch(e) {}
+  if (!/^[a-z0-9]{20,64}$/.test(token)) token = "";
+  try {
+    if (token) localStorage.setItem(KEY, token);
+    else { var s = localStorage.getItem(KEY) || ""; if (/^[a-z0-9]{20,64}$/.test(s)) token = s; }
+  } catch(e) {}
+
+  var led = null, period = "today";
+  var $ = function(id){ return document.getElementById(id); };
+  function fmt(n){ return Math.round(Number(n)||0).toLocaleString("en-US"); }
+  function pad(n){ return (n<10?"0":"")+n; }
+  function when(ts){ var d=new Date(ts); return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"  "+pad(d.getHours())+":"+pad(d.getMinutes()); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function startOf(p){
+    var n=new Date();
+    if(p==="today") return new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+    if(p==="week") return new Date(n.getFullYear(),n.getMonth(),n.getDate()-6).getTime();
+    if(p==="month") return new Date(n.getFullYear(),n.getMonth(),1).getTime();
+    return 0;
+  }
+  function paint(){
+    var info=led.info||{}, rate=info.rate==null?5:Number(info.rate), op=info.opening||{};
+    var from=startOf(period), d=0,c=0,sales=0, rows=[];
+    if(period==="all"){ d+=Number(op.orders)||0; sales+=Number(op.sales)||0; }
+    var all=led.orders||{}, totalSales=Number(op.sales)||0;
+    Object.keys(all).forEach(function(k){
+      var x=all[k], at=x.at||x.t||0;
+      if(x.st==="d") totalSales+=Number(x.total)||0;
+      if(at<from) return;
+      if(x.st==="d"){ d++; sales+=Number(x.total)||0; rows.push(x); }
+      else if(x.st==="c"){ c++; rows.push(x); }
+    });
+    rows.sort(function(a,b){return (b.at||b.t||0)-(a.at||a.t||0);});
+    $("nD").textContent=fmt(d); $("nC").textContent=fmt(c); $("nS").textContent=fmt(sales);
+    $("nK").textContent=fmt(sales*rate/100); $("lblComm").textContent="نسبة التطبيق "+rate+"%";
+    var tComm=Math.round(totalSales*rate/100);
+    var paid=Number(op.paid)||0, pays=led.pays||{}, pl=[];
+    Object.keys(pays).forEach(function(k){ paid+=Number(pays[k].amt)||0; pl.push(pays[k]); });
+    pl.sort(function(a,b){return (b.t||0)-(a.t||0);});
+    var rem=tComm-paid;
+    $("aT").textContent=fmt(tComm)+" دج"; $("aP").textContent=fmt(paid)+" دج";
+    var r=$("aR"); r.textContent=fmt(Math.max(rem,0))+" دج"; r.className=rem<=0?"g":"r";
+    $("aN").textContent = rem<0 ? "دفعت أكثر من المطلوب بمقدار "+fmt(-rem)+" دج، وسيُخصم من النسبة القادمة." : "النسبة "+rate+"% من مبيعات الطلبات المنجزة فقط (بدون ثمن التوصيل).";
+    $("pays").innerHTML = pl.length ? pl.slice(0,10).map(function(p){
+      return '<div class="it"><div><div class="t">دفعة'+(p.note?' — '+esc(p.note):'')+'</div><div class="d">'+when(p.t||0)+'</div></div><div class="p"><b class="g">'+fmt(p.amt)+' دج</b></div></div>';
+    }).join("") : '<div class="empty">لا توجد دفعات مسجلة</div>';
+    $("hOrders").textContent="الطلبات ("+({today:"اليوم",week:"آخر 7 أيام",month:"هذا الشهر",all:"منذ البداية"})[period]+")";
+    $("orders").innerHTML = rows.length ? rows.slice(0,40).map(function(x){
+      var done=x.st==="d";
+      return '<div class="it"><div><div class="t">'+esc(x.items||"—")+'</div><div class="d">'+when(x.at||x.t||0)+'</div></div>'+
+        '<div class="p"><b class="'+(done?"":"cx")+'">'+fmt(x.total)+' دج</b><i class="'+(done?"g":"r")+'">'+(done?"منجز":"ملغى"+(x.why?" · "+esc(x.why):""))+'</i></div></div>';
+    }).join("") + (rows.length>40?'<div class="empty">يعرض آخر 40 طلباً</div>':"") : '<div class="empty">لا توجد طلبات في هذه الفترة</div>';
+  }
+  function load(){
+    $("btnRef").textContent="...";
+    fetch(DB+"/merchantLedger/"+token+".json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      $("btnRef").textContent="تحديث ↻";
+      if(!j||!j.info){ if(!led){ $("main").style.display="none"; $("err").style.display="block"; } return; }
+      led=j; $("err").style.display="none"; $("main").style.display="block";
+      $("mName").textContent=j.info.name||"محلك";
+      var n=new Date(); $("foot").textContent="آخر تحديث: "+pad(n.getHours())+":"+pad(n.getMinutes());
+      paint();
+    }).catch(function(){
+      $("btnRef").textContent="تحديث ↻";
+      if(!led){ $("err").innerHTML="<b>تعذر الاتصال</b>تحقق من الإنترنت ثم اضغط تحديث."; $("err").style.display="block"; }
+    });
+  }
+  $("btnRef").addEventListener("click",load);
+  $("tabs").addEventListener("click",function(e){
+    var b=e.target.closest(".tab"); if(!b||!led) return;
+    period=b.getAttribute("data-p");
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){t.classList.toggle("on",t===b);});
+    paint();
+  });
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&token) load(); });
+  if(!token){ $("err").style.display="block"; } else load();
+})();
+</script>
+</body>
+</html>
